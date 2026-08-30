@@ -1,0 +1,2950 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>PalpiteJB • Resultados e Simulador</title><style>
+:root{
+    --bg:#0b1220;
+    --card:#111c2e;
+    --card2:#16243a;
+    --primary:#ffd400;
+    --primary2:#ffb700;
+    --text:#f5f7fa;
+    --muted:#9aa8ba;
+    --green:#22c55e;
+    --red:#ef4444;
+    --blue:#3b82f6;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 12px 35px rgba(0,0,0,.28);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top left,#182b4b 0,#0b1220 42%),
+        #0b1220;
+    color:var(--text);
+    min-height:100vh;
+    padding:15px;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#162642,#0e1727);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    box-shadow:var(--shadow);
+    margin-bottom:15px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo-icon{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:#111827;
+}
+
+.logo h1{
+    font-size:25px;
+}
+
+.logo small{
+    display:block;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+/* BUTTONS */
+
+.btn{
+    border:0;
+    border-radius:10px;
+    padding:11px 15px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:#151515;
+}
+
+.btn-green{
+    background:var(--green);
+    color:white;
+}
+
+.btn-blue{
+    background:var(--blue);
+    color:white;
+}
+
+.btn-red{
+    background:var(--red);
+    color:white;
+}
+
+.btn-dark{
+    background:#24344d;
+    color:white;
+    border:1px solid var(--border);
+}
+
+.btn-small{
+    padding:7px 10px;
+    font-size:12px;
+}
+
+/* ESTADOS */
+
+.estados{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.estado-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    border-radius:13px;
+    padding:13px;
+    font-weight:bold;
+}
+
+.estado-btn.active{
+    background:linear-gradient(135deg,#ffd400,#ffb700);
+    color:#111827;
+    border-color:transparent;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(17,28,46,.95);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:19px;
+    margin-bottom:15px;
+    box-shadow:var(--shadow);
+}
+
+.card-title{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:14px;
+}
+
+.card-title span{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:normal;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:15px;
+}
+
+.stat-icon{
+    font-size:20px;
+}
+
+.stat-value{
+    font-size:24px;
+    font-weight:900;
+    margin-top:6px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
+
+/* REAL TIME */
+
+.realtime-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.realtime-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.realtime-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.status-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    display:inline-block;
+}
+
+.status-dot.online{
+    background:var(--green);
+    box-shadow:0 0 10px rgba(34,197,94,.7);
+    animation:pulse 1.5s infinite;
+}
+
+.status-dot.offline{
+    background:#64748b;
+}
+
+.status-dot.error{
+    background:var(--red);
+}
+
+@keyframes pulse{
+    50%{opacity:.35}
+}
+
+.api-box{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+}
+
+.api-box input{
+    flex:1;
+    min-width:230px;
+    background:#0c1627;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+    outline:none;
+}
+
+.api-box input:focus{
+    border-color:var(--primary);
+}
+
+.realtime-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:12px;
+    margin-top:16px;
+}
+
+.result-card{
+    background:linear-gradient(145deg,#172a40,#0f1a2c);
+    border:1px solid rgba(34,197,94,.25);
+    border-radius:15px;
+    padding:15px;
+    position:relative;
+    overflow:hidden;
+}
+
+.result-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:var(--green);
+}
+
+.result-card.new{
+    animation:newResult .7s ease;
+}
+
+@keyframes newResult{
+    from{
+        opacity:.2;
+        transform:scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.result-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.result-title{
+    font-size:16px;
+    font-weight:900;
+}
+
+.result-time{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.live-badge{
+    display:inline-block;
+    margin-top:7px;
+    background:#14532d;
+    color:#bbf7d0;
+    border-radius:20px;
+    padding:4px 8px;
+    font-size:9px;
+    font-weight:bold;
+}
+
+.result-numbers{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin-top:13px;
+}
+
+.result-number{
+    background:#0b1423;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:9px 4px;
+    text-align:center;
+}
+
+.result-number small{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    text-transform:uppercase;
+}
+
+.result-number strong{
+    display:block;
+    color:var(--primary);
+    font-size:20px;
+    margin-top:3px;
+}
+
+.result-info{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:11px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* FORM */
+
+.input-row{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.input-row input{
+    flex:1;
+    min-width:220px;
+    border:1px solid var(--border);
+    background:#0c1627;
+    color:white;
+    border-radius:10px;
+    padding:12px;
+    outline:none;
+}
+
+.help{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:8px;
+}
+
+/* PALPITES */
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.palpites-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:12px;
+}
+
+.palpite{
+    background:linear-gradient(145deg,#17263c,#101b2d);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:15px;
+}
+
+.palpite.top{
+    border-color:rgba(255,212,0,.55);
+}
+
+.top-line{
+    display:flex;
+    justify-content:space-between;
+}
+
+.animal{
+    font-size:18px;
+    font-weight:900;
+}
+
+.rank{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.badge{
+    display:inline-block;
+    margin-top:7px;
+    border-radius:20px;
+    padding:4px 8px;
+    font-size:9px;
+    font-weight:bold;
+}
+
+.quente{
+    background:#7f1d1d;
+    color:#fecaca;
+}
+
+.atrasado{
+    background:#713f12;
+    color:#fde68a;
+}
+
+.equilibrado{
+    background:#1e3a8a;
+    color:#bfdbfe;
+}
+
+.numbers{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin:13px 0;
+}
+
+.number{
+    background:#0b1423;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:8px 4px;
+    text-align:center;
+}
+
+.number small{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+}
+
+.number strong{
+    display:block;
+    color:var(--primary);
+    font-size:20px;
+    margin-top:3px;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.score{
+    margin-top:9px;
+}
+
+.score-bg{
+    height:5px;
+    background:#26354a;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.score-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--primary2),var(--primary));
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow:auto;
+    max-height:430px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th{
+    background:#17263c;
+    color:var(--primary);
+    padding:10px;
+    text-align:left;
+    font-size:11px;
+    position:sticky;
+    top:0;
+}
+
+td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+tr:hover td{
+    background:#16243a;
+}
+
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:28px;
+}
+
+/* NOTIFICAÇÃO */
+
+.notification{
+    position:fixed;
+    right:16px;
+    top:16px;
+    z-index:9999;
+    width:min(350px,calc(100% - 32px));
+    background:#16243a;
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:13px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    transform:translateX(130%);
+    transition:.3s;
+}
+
+.notification.show{
+    transform:translateX(0);
+}
+
+.notification strong{
+    color:var(--primary);
+}
+
+.notification p{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    padding:18px 5px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+    body{
+        padding:9px;
+    }
+
+    .header{
+        padding:15px;
+    }
+
+    .logo h1{
+        font-size:21px;
+    }
+
+    .actions{
+        width:100%;
+    }
+
+    .actions .btn{
+        flex:1;
+    }
+
+    .estados{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .card{
+        padding:14px;
+    }
+
+    .input-row{
+        flex-direction:column;
+    }
+
+    .input-row input,
+    .input-row .btn{
+        width:100%;
+    }
+
+    .api-box{
+        flex-direction:column;
+    }
+
+    .api-box input,
+    .api-box .btn{
+        width:100%;
+    }
+
+    .palpites-grid,
+    .realtime-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style></head><body><div id="notification" class="notification">
+    <strong id="notifTitle">✅ Pronto</strong>
+    <p id="notifBody"></p>
+</div><div class="container"><header class="header"><div class="logo">
+
+    <div class="logo-icon">🎲</div>
+
+    <div>
+        <h1>PalpiteJB</h1>
+        <small>
+            Resultados • Simulações • Estatísticas
+        </small>
+    </div>
+
+</div>
+
+<div class="actions">
+
+    <button class="btn btn-primary"
+            onclick="gerarPalpites()">
+        🔄 Atualizar
+    </button>
+
+    <button class="btn btn-green"
+            onclick="buscarResultadosTempoReal()">
+        🔴 Resultados
+    </button>
+
+    <button class="btn btn-blue"
+            onclick="compartilhar()">
+        📤 Compartilhar
+    </button>
+
+    <button class="btn btn-dark"
+            onclick="exportarCSV()">
+        📥 CSV
+    </button>
+
+</div>
+
+</header><!-- ESTADOS --><div class="estados"><button class="estado-btn active"
+        data-estado="BA"
+        onclick="selecionarEstado('BA')">
+    🇧🇷 Bahia
+</button>
+
+<button class="estado-btn"
+        data-estado="SP"
+        onclick="selecionarEstado('SP')">
+    🇧🇷 São Paulo
+</button>
+
+<button class="estado-btn"
+        data-estado="RJ"
+        onclick="selecionarEstado('RJ')">
+    🇧🇷 Rio de Janeiro
+</button>
+
+</div><!-- =====================================================
+     RESULTADOS EM TEMPO REAL
+===================================================== --><div class="card realtime-card"><div class="realtime-head">
+
+    <div>
+
+        <div class="card-title"
+             style="margin:0">
+            🔴 Resultados em Tempo Real
+        </div>
+
+        <div class="realtime-status">
+
+            <span id="statusDot"
+                  class="status-dot offline">
+            </span>
+
+            <span id="statusText">
+                API não configurada
+            </span>
+
+            <span id="lastUpdate"></span>
+
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button class="btn btn-green btn-small"
+                onclick="buscarResultadosTempoReal()">
+            🔄 Atualizar agora
+        </button>
+
+        <button class="btn btn-dark btn-small"
+                onclick="configurarAPI()">
+            ⚙️ API
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="api-box">
+
+    <input
+        id="apiUrl"
+        type="url"
+        placeholder="Cole aqui a URL da sua API JSON"
+        autocomplete="off">
+
+    <button class="btn btn-primary"
+            onclick="salvarConfiguracaoAPI()">
+        💾 Salvar API
+    </button>
+
+</div>
+
+<div class="help">
+
+    A API deve retornar JSON. O aplicativo consulta
+    automaticamente a fonte configurada a cada 30 segundos.
+    Não coloque chaves secretas diretamente neste HTML.
+
+</div>
+
+
+<div id="realtimeResults">
+
+    <div class="empty">
+        📡 Configure uma API autorizada para receber
+        resultados reais.
+    </div>
+
+</div>
+
+</div><!-- DASHBOARD --><div class="dashboard"><div class="stat">
+    <div class="stat-icon">📋</div>
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">
+        Resultados registrados
+    </div>
+</div>
+
+<div class="stat">
+    <div class="stat-icon">🐾</div>
+    <div class="stat-value" id="statAnimais">0</div>
+    <div class="stat-label">
+        Animais registrados
+    </div>
+</div>
+
+<div class="stat">
+    <div class="stat-icon">🏆</div>
+    <div class="stat-value" id="statTop">--</div>
+    <div class="stat-label">
+        Top 1 da simulação
+    </div>
+</div>
+
+<div class="stat">
+    <div class="stat-icon">📍</div>
+    <div class="stat-value" id="statEstado">
+        BA
+    </div>
+    <div class="stat-label">
+        Estado selecionado
+    </div>
+</div>
+
+</div><!-- ADICIONAR RESULTADO --><div class="card"><div class="card-title">
+    📥 Adicionar resultado
+    <span>• dados locais</span>
+</div>
+
+<div class="input-row">
+
+    <input
+        id="inputResultado"
+        type="text"
+        placeholder="Ex.: cavalo-42"
+        autocomplete="off">
+
+    <button class="btn btn-primary"
+            onclick="adicionarResultado()">
+        ➕ Adicionar
+    </button>
+
+    <button class="btn btn-blue"
+            onclick="gerarDadosSimulados(20)">
+        🎲 Simular 20
+    </button>
+
+    <button class="btn btn-red"
+            onclick="limparHistorico()">
+        🗑️ Limpar
+    </button>
+
+</div>
+
+<div class="help">
+    Os dados simulados são apenas estatísticos/educacionais
+    e ficam armazenados neste aparelho.
+</div>
+
+</div><!-- PALPITES --><div class="card"><div class="section-header">
+
+    <div class="card-title"
+         style="margin:0">
+
+        🏆 Top 10 simulações
+
+        <span id="estadoLabel">
+            (BA)
+        </span>
+
+    </div>
+
+    <button class="btn btn-dark btn-small"
+            onclick="notificarPalpite()">
+        🔔 Notificar
+    </button>
+
+</div>
+
+<div id="palpitesContainer">
+
+    <div class="empty">
+        ⏳ Carregando simulações...
+    </div>
+
+</div>
+
+</div><!-- HISTÓRICO --><div class="card"><div class="section-header">
+
+    <div class="card-title"
+         style="margin:0">
+
+        📋 Histórico
+
+        <span id="totalHistorico">
+            (0)
+        </span>
+
+    </div>
+
+    <button class="btn btn-dark btn-small"
+            onclick="atualizarTudo()">
+        🔄 Recalcular
+    </button>
+
+</div>
+
+<div class="table-wrap">
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>#</th>
+                <th>Animal</th>
+                <th>Dezena</th>
+                <th>Centena</th>
+                <th>Milhar</th>
+                <th>Estado</th>
+                <th>Data</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="historicoBody"></tbody>
+
+    </table>
+
+</div>
+
+</div><footer class="footer">⚠️ PalpiteJB é um simulador estatístico/educacional.
+Os palpites são gerados por cálculos e aleatoriedade e
+não representam previsão ou garantia de resultado.
+
+<br><br>
+
+🔴 Resultados reais somente são exibidos quando uma
+fonte/API autorizada estiver configurada.
+
+</footer></div><script>
+
+/* =========================================================
+   25 GRUPOS
+========================================================= */
+
+const ANIMAIS = [
+
+    {nome:"Avestruz",grupo:1,dezenas:[1,2,3,4]},
+    {nome:"Águia",grupo:2,dezenas:[5,6,7,8]},
+    {nome:"Burro",grupo:3,dezenas:[9,10,11,12]},
+    {nome:"Borboleta",grupo:4,dezenas:[13,14,15,16]},
+    {nome:"Cachorro",grupo:5,dezenas:[17,18,19,20]},
+    {nome:"Cabra",grupo:6,dezenas:[21,22,23,24]},
+    {nome:"Carneiro",grupo:7,dezenas:[25,26,27,28]},
+    {nome:"Camelo",grupo:8,dezenas:[29,30,31,32]},
+    {nome:"Cobra",grupo:9,dezenas:[33,34,35,36]},
+    {nome:"Coelho",grupo:10,dezenas:[37,38,39,40]},
+    {nome:"Cavalo",grupo:11,dezenas:[41,42,43,44]},
+    {nome:"Elefante",grupo:12,dezenas:[45,46,47,48]},
+    {nome:"Galo",grupo:13,dezenas:[49,50,51,52]},
+    {nome:"Gato",grupo:14,dezenas:[53,54,55,56]},
+    {nome:"Jacaré",grupo:15,dezenas:[57,58,59,60]},
+    {nome:"Leão",grupo:16,dezenas:[61,62,63,64]},
+    {nome:"Macaco",grupo:17,dezenas:[65,66,67,68]},
+    {nome:"Porco",grupo:18,dezenas:[69,70,71,72]},
+    {nome:"Pavão",grupo:19,dezenas:[73,74,75,76]},
+    {nome:"Peru",grupo:20,dezenas:[77,78,79,80]},
+    {nome:"Touro",grupo:21,dezenas:[81,82,83,84]},
+    {nome:"Tigre",grupo:22,dezenas:[85,86,87,88]},
+    {nome:"Urso",grupo:23,dezenas:[89,90,91,92]},
+    {nome:"Veado",grupo:24,dezenas:[93,94,95,96]},
+    {nome:"Vaca",grupo:25,dezenas:[97,98,99,0]}
+
+];
+
+
+/* =========================================================
+   ESTADO
+========================================================= */
+
+let estadoAtual="BA";
+let historico=[];
+let palpites=[];
+
+
+/* =========================================================
+   API / TEMPO REAL
+========================================================= */
+
+let apiUrl="";
+let resultadosTempoReal=[];
+let realtimeTimer=null;
+let ultimoResultadoID=null;
+
+
+/* =========================================================
+   LOCAL STORAGE
+========================================================= */
+
+function salvar(){
+
+    localStorage.setItem(
+        "palpitejb_historico",
+        JSON.stringify(historico)
+    );
+
+}
+
+
+/* =========================================================
+   API CONFIG
+========================================================= */
+
+function carregarConfiguracaoAPI(){
+
+    apiUrl =
+        localStorage.getItem(
+            "palpitejb_api_url"
+        ) || "";
+
+    const campo=
+        document.getElementById("apiUrl");
+
+    if(campo){
+        campo.value=apiUrl;
+    }
+
+}
+
+
+function salvarConfiguracaoAPI(){
+
+    const campo=
+        document.getElementById("apiUrl");
+
+    const url=
+        campo.value.trim();
+
+    if(!url){
+
+        notificar(
+            "API não informada",
+            "Digite a URL da API."
+        );
+
+        return;
+    }
+
+    try{
+        new URL(url);
+    }catch(e){
+
+        notificar(
+            "URL inválida",
+            "Confira o endereço informado."
+        );
+
+        return;
+    }
+
+    apiUrl=url;
+
+    localStorage.setItem(
+        "palpitejb_api_url",
+        apiUrl
+    );
+
+    notificar(
+        "API salva",
+        "Fonte configurada com sucesso."
+    );
+
+    buscarResultadosTempoReal();
+
+}
+
+
+function configurarAPI(){
+
+    const campo=
+        document.getElementById("apiUrl");
+
+    campo.focus();
+
+    campo.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function alterarStatusRealtime(
+    classe,
+    texto
+){
+
+    const dot=
+        document.getElementById(
+            "statusDot"
+        );
+
+    const label=
+        document.getElementById(
+            "statusText"
+        );
+
+    dot.className=
+        "status-dot "+classe;
+
+    label.textContent=
+        texto;
+
+}
+
+
+/* =========================================================
+   NORMALIZAÇÃO
+========================================================= */
+
+function normalizarNumero(
+    valor,
+    tamanho
+){
+
+    if(
+        valor===undefined ||
+        valor===null ||
+        valor===""
+    ){
+        return "--";
+    }
+
+    const n=
+        String(valor)
+        .replace(/\D/g,"");
+
+    if(!n){
+        return "--";
+    }
+
+    return n
+        .padStart(tamanho,"0")
+        .slice(-tamanho);
+
+}
+
+
+function descobrirLista(data){
+
+    if(Array.isArray(data)){
+        return data;
+    }
+
+    if(!data ||
+       typeof data!=="object"){
+        return [];
+    }
+
+    const campos=[
+        "resultados",
+        "results",
+        "data",
+        "dados",
+        "items",
+        "resultado",
+        "result"
+    ];
+
+    for(const campo of campos){
+
+        if(Array.isArray(data[campo])){
+            return data[campo];
+        }
+
+    }
+
+    if(data.data &&
+       typeof data.data==="object"){
+
+        return descobrirLista(
+            data.data
+        );
+
+    }
+
+    if(
+        data.milhar ||
+        data.dezena ||
+        data.numero
+    ){
+
+        return [data];
+
+    }
+
+    return [];
+
+}
+
+
+/* =========================================================
+   NORMALIZAR RESULTADO
+========================================================= */
+
+function normalizarResultado(
+    item,
+    index
+){
+
+    if(!item){
+        return null;
+    }
+
+    let milhar=
+        item.milhar ??
+        item.milhar1 ??
+        item.numero ??
+        item.number ??
+        item.premio ??
+        item.resultado;
+
+    let dezena=
+        item.dezena ??
+        item.dezenas;
+
+    let centena=
+        item.centena ??
+        item.centenas;
+
+    let animal=
+        item.animal ??
+        item.bicho ??
+        item.nomeAnimal ??
+        "Resultado";
+
+    let grupo=
+        item.grupo ??
+        item.group ??
+        item.numeroGrupo ??
+        "--";
+
+    let estado=
+        item.estado ??
+        item.uf ??
+        estadoAtual;
+
+    let data=
+        item.data ??
+        item.date ??
+        item.horario ??
+        item.hora ??
+        new Date().toISOString();
+
+    let id=
+        item.id ??
+        item.codigo ??
+        item.concurso ??
+        item.numeroConcurso ??
+        `${estado}-${data}-${milhar}-${index}`;
+
+    if(
+        typeof milhar==="object" &&
+        milhar!==null
+    ){
+
+        milhar=
+            milhar.numero ??
+            milhar.valor ??
+            milhar.value;
+
+    }
+
+    const m=
+        String(
+            milhar ?? ""
+        )
+        .replace(/\D/g,"");
+
+    if(
+        m.length>=4
+    ){
+
+        milhar=
+            m.slice(-4);
+
+        if(
+            centena===undefined
+        ){
+            centena=
+                milhar.slice(-3);
+        }
+
+        if(
+            dezena===undefined
+        ){
+            dezena=
+                milhar.slice(-2);
+        }
+
+    }
+
+    return {
+
+        id:String(id),
+
+        animal:String(animal),
+
+        grupo:String(grupo),
+
+        estado:String(
+            estado
+        ).toUpperCase(),
+
+        milhar:
+            normalizarNumero(
+                milhar,
+                4
+            ),
+
+        centena:
+            normalizarNumero(
+                centena,
+                3
+            ),
+
+        dezena:
+            normalizarNumero(
+                dezena,
+                2
+            ),
+
+        data:data
+
+    };
+
+}
+
+
+/* =========================================================
+   BUSCAR RESULTADOS
+========================================================= */
+
+async function buscarResultadosTempoReal(){
+
+    if(!apiUrl){
+
+        alterarStatusRealtime(
+            "offline",
+            "API não configurada"
+        );
+
+        return;
+    }
+
+    alterarStatusRealtime(
+        "offline",
+        "Atualizando..."
+    );
+
+    try{
+
+        const separador=
+            apiUrl.includes("?")
+            ? "&"
+            : "?";
+
+        const url=
+            apiUrl+
+            separador+
+            "_="+
+            Date.now();
+
+        const response=
+            await fetch(
+                url,
+                {
+                    method:"GET",
+                    cache:"no-store",
+                    headers:{
+                        "Accept":
+                        "application/json"
+                    }
+                }
+            );
+
+        if(!response.ok){
+
+            throw new Error(
+                "HTTP "+response.status
+            );
+
+        }
+
+        const data=
+            await response.json();
+
+        const lista=
+            descobrirLista(data);
+
+        const normalizados=
+            lista
+            .map(
+                normalizarResultado
+            )
+            .filter(Boolean);
+
+        if(!normalizados.length){
+
+            throw new Error(
+                "Formato JSON não reconhecido."
+            );
+
+        }
+
+        resultadosTempoReal=
+            normalizados;
+
+        alterarStatusRealtime(
+            "online",
+            "🟢 CONECTADO • AO VIVO"
+        );
+
+        const hora=
+            new Date()
+            .toLocaleTimeString(
+                "pt-BR"
+            );
+
+        document.getElementById(
+            "lastUpdate"
+        ).textContent=
+            "• "+hora;
+
+        verificarNovoResultado();
+
+        renderizarResultados();
+
+    }catch(error){
+
+        console.error(error);
+
+        alterarStatusRealtime(
+            "error",
+            "🔴 Erro na conexão"
+        );
+
+        notificar(
+            "Erro na API",
+            "Não foi possível obter os resultados."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   NOVO RESULTADO
+========================================================= */
+
+function verificarNovoResultado(){
+
+    if(!resultadosTempoReal.length){
+        return;
+    }
+
+    const primeiro=
+        resultadosTempoReal[0];
+
+    if(
+        ultimoResultadoID===null
+    ){
+
+        ultimoResultadoID=
+            primeiro.id;
+
+        return;
+
+    }
+
+    if(
+        primeiro.id!==
+        ultimoResultadoID
+    ){
+
+        ultimoResultadoID=
+            primeiro.id;
+
+        notificar(
+            "🆕 Novo resultado",
+            `${primeiro.animal} • ${primeiro.milhar}`
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER RESULTADOS
+========================================================= */
+
+function renderizarResultados(){
+
+    const box=
+        document.getElementById(
+            "realtimeResults"
+        );
+
+    if(!apiUrl){
+
+        box.innerHTML=`
+            <div class="empty">
+                📡 Configure uma API autorizada.
+            </div>
+        `;
+
+        return;
+    }
+
+    if(!resultadosTempoReal.length){
+
+        box.innerHTML=`
+            <div class="empty">
+                ⏳ Aguardando resultados...
+            </div>
+        `;
+
+        return;
+    }
+
+    const dados=
+        resultadosTempoReal
+        .filter(item=>{
+
+            if(
+                !item.estado ||
+                item.estado==="--"
+            ){
+                return true;
+            }
+
+            return (
+                item.estado===
+                estadoAtual
+            );
+
+        })
+        .slice(0,20);
+
+    if(!dados.length){
+
+        box.innerHTML=`
+            <div class="empty">
+                📭 Nenhum resultado para ${estadoAtual}.
+            </div>
+        `;
+
+        return;
+    }
+
+    box.innerHTML=`
+
+        <div class="realtime-grid">
+
+            ${dados.map(
+                (item,index)=>`
+
+                <div class="result-card
+                    ${index===0?"new":""}">
+
+                    <div class="result-top">
+
+                        <div class="result-title">
+                            ${escapeHTML(
+                                item.animal
+                            )}
+                        </div>
+
+                        <div class="result-time">
+                            ${formatarData(
+                                item.data
+                            )}
+                        </div>
+
+                    </div>
+
+                    <span class="live-badge">
+                        🔴 RESULTADO PUBLICADO
+                    </span>
+
+                    <div class="result-numbers">
+
+                        <div class="result-number">
+                            <small>Dezena</small>
+                            <strong>
+                                ${item.dezena}
+                            </strong>
+                        </div>
+
+                        <div class="result-number">
+                            <small>Centena</small>
+                            <strong>
+                                ${item.centena}
+                            </strong>
+                        </div>
+
+                        <div class="result-number">
+                            <small>Milhar</small>
+                            <strong>
+                                ${item.milhar}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="result-info">
+
+                        <span>
+                            Estado:
+                            <b>${item.estado}</b>
+                        </span>
+
+                        <span>
+                            Grupo:
+                            <b>${item.grupo}</b>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SEGURANÇA
+========================================================= */
+
+function escapeHTML(valor){
+
+    return String(
+        valor ?? ""
+    )
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+function formatarData(valor){
+
+    if(!valor){
+        return "--";
+    }
+
+    const d=
+        new Date(valor);
+
+    if(
+        Number.isNaN(
+            d.getTime()
+        )
+    ){
+
+        return String(valor);
+
+    }
+
+    return d.toLocaleString(
+        "pt-BR",
+        {
+            day:"2-digit",
+            month:"2-digit",
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+/* =========================================================
+   AUTO UPDATE
+========================================================= */
+
+function iniciarAtualizacaoAutomatica(){
+
+    clearInterval(
+        realtimeTimer
+    );
+
+    realtimeTimer=
+        setInterval(
+            ()=>{
+                buscarResultadosTempoReal();
+            },
+            30000
+        );
+
+}
+
+
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
+
+function numeroAleatorio(min,max){
+
+    return Math.floor(
+        Math.random()*
+        (max-min+1)
+    )+min;
+
+}
+
+
+function escolher(array){
+
+    return array[
+        Math.floor(
+            Math.random()*
+            array.length
+        )
+    ];
+
+}
+
+
+function criarNumeros(dezena){
+
+    const d=
+        parseInt(
+            dezena,
+            10
+        );
+
+    const centena=
+        numeroAleatorio(0,9)*100+d;
+
+    const milhar=
+        numeroAleatorio(0,99)*100+d;
+
+    return {
+
+        dezena:
+            String(d)
+            .padStart(2,"0"),
+
+        centena:
+            String(centena)
+            .padStart(3,"0"),
+
+        milhar:
+            String(milhar)
+            .padStart(4,"0")
+
+    };
+
+}
+
+
+/* =========================================================
+   SIMULAÇÃO
+========================================================= */
+
+function gerarDadosSimulados(qtd=20){
+
+    for(
+        let i=0;
+        i<qtd;
+        i++
+    ){
+
+        const animal=
+            escolher(ANIMAIS);
+
+        const dezena=
+            escolher(
+                animal.dezenas
+            );
+
+        const numeros=
+            criarNumeros(
+                dezena
+            );
+
+        historico.push({
+
+            id:
+                Date.now()+
+                Math.random(),
+
+            animal:
+                animal.nome
+                .toLowerCase(),
+
+            dezena:
+                numeros.dezena,
+
+            centena:
+                numeros.centena,
+
+            milhar:
+                numeros.milhar,
+
+            estado:
+                estadoAtual,
+
+            data:
+                new Date()
+                .toISOString()
+
+        });
+
+    }
+
+    salvar();
+
+    atualizarTudo();
+
+    notificar(
+        "Simulação criada",
+        `${qtd} registros adicionados.`
+    );
+
+}
+
+
+/* =========================================================
+   ADICIONAR MANUAL
+========================================================= */
+
+function adicionarResultado(){
+
+    const input=
+        document.getElementById(
+            "inputResultado"
+        );
+
+    const valor=
+        input.value
+        .trim()
+        .toLowerCase();
+
+    if(!valor){
+
+        notificar(
+            "Atenção",
+            "Digite animal-dezena."
+        );
+
+        return;
+    }
+
+    const partes=
+        valor.split("-");
+
+    if(partes.length!==2){
+
+        notificar(
+            "Formato inválido",
+            "Exemplo: cavalo-42"
+        );
+
+        return;
+    }
+
+    const nome=
+        partes[0].trim();
+
+    const dezena=
+        parseInt(
+            partes[1].trim(),
+            10
+        );
+
+    const animal=
+        ANIMAIS.find(
+            a=>
+                a.nome.toLowerCase()===
+                nome
+        );
+
+    if(
+        !animal ||
+        Number.isNaN(dezena)
+    ){
+
+        notificar(
+            "Resultado inválido",
+            "Confira animal e dezena."
+        );
+
+        return;
+    }
+
+    if(
+        !animal.dezenas.includes(
+            dezena
+        )
+    ){
+
+        notificar(
+            "Dezena incompatível",
+            `A dezena não pertence ao grupo ${animal.nome}.`
+        );
+
+        return;
+    }
+
+    const numeros=
+        criarNumeros(
+            dezena
+        );
+
+    historico.push({
+
+        id:Date.now(),
+
+        animal:
+            animal.nome
+            .toLowerCase(),
+
+        dezena:
+            numeros.dezena,
+
+        centena:
+            numeros.centena,
+
+        milhar:
+            numeros.milhar,
+
+        estado:
+            estadoAtual,
+
+        data:
+            new Date()
+            .toISOString()
+
+    });
+
+    salvar();
+
+    input.value="";
+
+    atualizarTudo();
+
+    notificar(
+        "Resultado adicionado",
+        `${animal.nome} • ${numeros.dezena}`
+    );
+
+}
+
+
+/* =========================================================
+   PALPITES
+========================================================= */
+
+function calcularPalpites(dados){
+
+    const estatisticas={};
+
+    ANIMAIS.forEach(
+        animal=>{
+
+            const ocorrencias=
+                dados.filter(
+                    h=>
+                        h.animal===
+                        animal.nome.toLowerCase()
+                );
+
+            let atraso=
+                dados.length;
+
+            if(ocorrencias.length){
+
+                const ultimo=
+                    dados.lastIndexOf(
+                        ocorrencias[
+                            ocorrencias.length-1
+                        ]
+                    );
+
+                atraso=
+                    dados.length-1-
+                    ultimo;
+
+            }
+
+            estatisticas[
+                animal.nome
+            ]={
+
+                frequencia:
+                    ocorrencias.length,
+
+                atraso:
+                    atraso,
+
+                ultimo:
+                    ocorrencias[
+                        ocorrencias.length-1
+                    ] || null
+
+            };
+
+        }
+    );
+
+    const maxFreq=
+        Math.max(
+            1,
+            ...Object.values(
+                estatisticas
+            ).map(
+                x=>x.frequencia
+            )
+        );
+
+    const maxAtraso=
+        Math.max(
+            1,
+            ...Object.values(
+                estatisticas
+            ).map(
+                x=>x.atraso
+            )
+        );
+
+    const ranking=
+        ANIMAIS.map(
+            animal=>{
+
+                const s=
+                    estatisticas[
+                        animal.nome
+                    ];
+
+                const freqScore=
+                    (s.frequencia/
+                    maxFreq)*10;
+
+                const atrasoScore=
+                    (s.atraso/
+                    maxAtraso)*10;
+
+                const score=
+                    freqScore*.4+
+                    atrasoScore*.6;
+
+                let dezena;
+
+                if(s.ultimo){
+
+                    dezena=
+                        parseInt(
+                            s.ultimo.dezena,
+                            10
+                        );
+
+                }else{
+
+                    dezena=
+                        escolher(
+                            animal.dezenas
+                        );
+
+                }
+
+                const numeros=
+                    criarNumeros(
+                        dezena
+                    );
+
+                return {
+
+                    animal:
+                        animal.nome,
+
+                    score:
+                        Number(
+                            score.toFixed(1)
+                        ),
+
+                    frequencia:
+                        s.frequencia,
+
+                    atraso:
+                        s.atraso,
+
+                    dezena:
+                        numeros.dezena,
+
+                    centena:
+                        numeros.centena,
+
+                    milhar:
+                        numeros.milhar
+
+                };
+
+            }
+        );
+
+    ranking.sort(
+        (a,b)=>
+            b.score-a.score
+    );
+
+    return ranking.slice(
+        0,
+        10
+    );
+
+}
+
+
+function gerarPalpitesAleatorios(){
+
+    const resultado=[];
+    const usados=new Set();
+
+    while(
+        resultado.length<10
+    ){
+
+        const animal=
+            escolher(ANIMAIS);
+
+        if(
+            usados.has(
+                animal.nome
+            )
+        ){
+            continue;
+        }
+
+        usados.add(
+            animal.nome
+        );
+
+        const dezena=
+            escolher(
+                animal.dezenas
+            );
+
+        const numeros=
+            criarNumeros(
+                dezena
+            );
+
+        resultado.push({
+
+            animal:
+                animal.nome,
+
+            score:
+                Number(
+                    (
+                        Math.random()*4+
+                        6
+                    ).toFixed(1)
+                ),
+
+            frequencia:0,
+            atraso:0,
+
+            dezena:
+                numeros.dezena,
+
+            centena:
+                numeros.centena,
+
+            milhar:
+                numeros.milhar
+
+        });
+
+    }
+
+    return resultado.sort(
+        (a,b)=>
+            b.score-a.score
+    );
+
+}
+
+
+function gerarPalpites(){
+
+    const dados=
+        historico.filter(
+            h=>
+                h.estado===
+                estadoAtual
+        );
+
+    palpites=
+        dados.length
+        ? calcularPalpites(dados)
+        : gerarPalpitesAleatorios();
+
+    renderizarPalpites();
+
+    atualizarDashboard();
+
+}
+
+
+/* =========================================================
+   RENDER PALPITES
+========================================================= */
+
+function renderizarPalpites(){
+
+    const box=
+        document.getElementById(
+            "palpitesContainer"
+        );
+
+    if(!palpites.length){
+
+        box.innerHTML=`
+            <div class="empty">
+                Nenhuma simulação.
+            </div>
+        `;
+
+        return;
+    }
+
+    let html=
+        `<div class="palpites-grid">`;
+
+    palpites.forEach(
+        (item,index)=>{
+
+            const top=
+                index===0;
+
+            let classe=
+                "equilibrado";
+
+            let label=
+                "⭐ Equilibrado";
+
+            if(
+                item.frequencia>=3
+            ){
+
+                classe="quente";
+                label="🔥 Frequência alta";
+
+            }else if(
+                item.atraso>=5
+            ){
+
+                classe="atrasado";
+                label="⏳ Maior intervalo";
+
+            }
+
+            const percentual=
+                Math.min(
+                    100,
+                    item.score*10
+                );
+
+            html+=`
+
+                <div class="palpite
+                    ${top?"top":""}">
+
+                    <div class="top-line">
+
+                        <div class="animal">
+                            ${item.animal.toUpperCase()}
+                        </div>
+
+                        <div class="rank">
+                            #${index+1}
+                            ${top?"🏆":""}
+                        </div>
+
+                    </div>
+
+                    <span class="badge ${classe}">
+                        ${label}
+                    </span>
+
+                    <div class="numbers">
+
+                        <div class="number">
+                            <small>Dezena</small>
+                            <strong>
+                                ${item.dezena}
+                            </strong>
+                        </div>
+
+                        <div class="number">
+                            <small>Centena</small>
+                            <strong>
+                                ${item.centena}
+                            </strong>
+                        </div>
+
+                        <div class="number">
+                            <small>Milhar</small>
+                            <strong>
+                                ${item.milhar}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="info">
+
+                        <span>
+                            Freq:
+                            <b>${item.frequencia}</b>
+                        </span>
+
+                        <span>
+                            Intervalo:
+                            <b>${item.atraso}</b>
+                        </span>
+
+                        <span>
+                            Score:
+                            <b>${item.score}</b>
+                        </span>
+
+                    </div>
+
+                    <div class="score">
+
+                        <div class="score-bg">
+
+                            <div
+                                class="score-fill"
+                                style="width:${percentual}%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+    html+=`</div>`;
+
+    box.innerHTML=html;
+
+}
+
+
+/* =========================================================
+   HISTÓRICO
+========================================================= */
+
+function atualizarHistorico(){
+
+    const body=
+        document.getElementById(
+            "historicoBody"
+        );
+
+    const dados=
+        historico
+        .filter(
+            h=>
+                h.estado===
+                estadoAtual
+        )
+        .slice()
+        .reverse();
+
+    document.getElementById(
+        "totalHistorico"
+    ).textContent=
+        `(${dados.length})`;
+
+    if(!dados.length){
+
+        body.innerHTML=`
+            <tr>
+                <td colspan="7"
+                    class="empty">
+                    Nenhum registro para
+                    ${estadoAtual}.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    body.innerHTML=
+        dados.map(
+            (item,index)=>`
+
+            <tr>
+
+                <td>
+                    ${index+1}
+                </td>
+
+                <td>
+                    ${item.animal.toUpperCase()}
+                </td>
+
+                <td>
+                    <b>${item.dezena}</b>
+                </td>
+
+                <td>
+                    ${item.centena}
+                </td>
+
+                <td>
+                    ${item.milhar}
+                </td>
+
+                <td>
+                    ${item.estado}
+                </td>
+
+                <td>
+                    ${formatarData(item.data)}
+                </td>
+
+            </tr>
+
+        `
+        ).join("");
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function atualizarDashboard(){
+
+    const dados=
+        historico.filter(
+            h=>
+                h.estado===
+                estadoAtual
+        );
+
+    const animais=
+        new Set(
+            dados.map(
+                h=>h.animal
+            )
+        );
+
+    document.getElementById(
+        "statTotal"
+    ).textContent=
+        dados.length;
+
+    document.getElementById(
+        "statAnimais"
+    ).textContent=
+        animais.size;
+
+    document.getElementById(
+        "statTop"
+    ).textContent=
+        palpites[0]
+        ? palpites[0].animal
+        : "--";
+
+    document.getElementById(
+        "statEstado"
+    ).textContent=
+        estadoAtual;
+
+}
+
+
+/* =========================================================
+   ATUALIZAR TUDO
+========================================================= */
+
+function atualizarTudo(){
+
+    gerarPalpites();
+
+    atualizarHistorico();
+
+    atualizarDashboard();
+
+}
+
+
+/* =========================================================
+   ESTADO
+========================================================= */
+
+function selecionarEstado(
+    estado
+){
+
+    estadoAtual=
+        estado;
+
+    document
+    .querySelectorAll(
+        ".estado-btn"
+    )
+    .forEach(
+        btn=>{
+            btn.classList.toggle(
+                "active",
+                btn.dataset.estado===
+                estado
+            );
+        }
+    );
+
+    document.getElementById(
+        "estadoLabel"
+    ).textContent=
+        `(${estado})`;
+
+    document.getElementById(
+        "statEstado"
+    ).textContent=
+        estado;
+
+    const existe=
+        historico.some(
+            h=>
+                h.estado===
+                estado
+        );
+
+    if(!existe){
+
+        gerarDadosSimulados(
+            20
+        );
+
+    }else{
+
+        atualizarTudo();
+
+    }
+
+    renderizarResultados();
+
+}
+
+
+/* =========================================================
+   LIMPAR
+========================================================= */
+
+function limparHistorico(){
+
+    const dados=
+        historico.filter(
+            h=>
+                h.estado===
+                estadoAtual
+        );
+
+    if(!dados.length){
+
+        notificar(
+            "Histórico vazio",
+            `Não há registros em ${estadoAtual}.`
+        );
+
+        return;
+    }
+
+    if(
+        !confirm(
+            `Apagar ${dados.length} registros de ${estadoAtual}?`
+        )
+    ){
+        return;
+    }
+
+    historico=
+        historico.filter(
+            h=>
+                h.estado!==
+                estadoAtual
+        );
+
+    salvar();
+
+    atualizarTudo();
+
+    notificar(
+        "Histórico limpo",
+        `${estadoAtual} foi limpo.`
+    );
+
+}
+
+
+/* =========================================================
+   CSV
+========================================================= */
+
+function exportarCSV(){
+
+    const dados=
+        historico.filter(
+            h=>
+                h.estado===
+                estadoAtual
+        );
+
+    if(!dados.length){
+
+        notificar(
+            "Nada para exportar",
+            "Não existem dados."
+        );
+
+        return;
+    }
+
+    let csv=
+        "Animal,Dezena,Centena,Milhar,Estado,Data\n";
+
+    dados.forEach(
+        item=>{
+
+            csv+=
+                `"${item.animal}",`+
+                `"${item.dezena}",`+
+                `"${item.centena}",`+
+                `"${item.milhar}",`+
+                `"${item.estado}",`+
+                `"${formatarData(item.data)}"\n`;
+
+        }
+    );
+
+    const blob=
+        new Blob(
+            ["\ufeff"+csv],
+            {
+                type:
+                "text/csv;charset=utf-8;"
+            }
+        );
+
+    const url=
+        URL.createObjectURL(
+            blob
+        );
+
+    const a=
+        document.createElement(
+            "a"
+        );
+
+    a.href=url;
+
+    a.download=
+        `palpitejb-${estadoAtual}.csv`;
+
+    a.click();
+
+    URL.revokeObjectURL(
+        url
+    );
+
+    notificar(
+        "CSV exportado",
+        "Arquivo preparado."
+    );
+
+}
+
+
+/* =========================================================
+   COMPARTILHAR
+========================================================= */
+
+async function compartilhar(){
+
+    if(!palpites.length){
+        gerarPalpites();
+    }
+
+    const top=
+        palpites.slice(
+            0,
+            5
+        );
+
+    const texto=
+        `🎲 PalpiteJB - ${estadoAtual}\n\n`+
+        top.map(
+            (p,i)=>
+                `${i+1}. ${p.animal} — `+
+                `D:${p.dezena} `+
+                `C:${p.centena} `+
+                `M:${p.milhar}`
+        ).join("\n")+
+        `\n\n⚠️ Simulação.`;
+
+    try{
+
+        if(
+            navigator.share
+        ){
+
+            await navigator.share({
+
+                title:
+                    "PalpiteJB",
+
+                text:
+                    texto
+
+            });
+
+        }else{
+
+            await navigator
+                .clipboard
+                .writeText(
+                    texto
+                );
+
+            notificar(
+                "Copiado",
+                "Palpites copiados."
+            );
+
+        }
+
+    }catch(e){}
+
+}
+
+
+/* =========================================================
+   NOTIFICAÇÃO
+========================================================= */
+
+function notificar(
+    titulo,
+    mensagem
+){
+
+    const box=
+        document.getElementById(
+            "notification"
+        );
+
+    document.getElementById(
+        "notifTitle"
+    ).textContent=
+        "✅ "+titulo;
+
+    document.getElementById(
+        "notifBody"
+    ).textContent=
+        mensagem;
+
+    box.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        window.notifTimer
+    );
+
+    window.notifTimer=
+        setTimeout(
+            ()=>{
+                box.classList.remove(
+                    "show"
+                );
+            },
+            3500
+        );
+
+}
+
+
+function notificarPalpite(){
+
+    if(!palpites.length){
+        gerarPalpites();
+    }
+
+    const top=
+        palpites[0];
+
+    if(!top){
+        return;
+    }
+
+    notificar(
+        "Top da simulação",
+        `${top.animal} • ${top.dezena} • ${top.centena} • ${top.milhar}`
+    );
+
+}
+
+
+/* =========================================================
+   ENTER
+========================================================= */
+
+document
+.getElementById(
+    "inputResultado"
+)
+.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key==="Enter"){
+            adicionarResultado();
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+function init(){
+
+    try{
+
+        const salvo=
+            localStorage.getItem(
+                "palpitejb_historico"
+            );
+
+        historico=
+            salvo
+            ? JSON.parse(salvo)
+            : [];
+
+    }catch(e){
+
+        historico=[];
+
+    }
+
+    if(
+        historico.length===0
+    ){
+
+        gerarDadosSimulados(
+            20
+        );
+
+    }else{
+
+        atualizarTudo();
+
+    }
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+carregarConfiguracaoAPI();
+
+init();
+
+iniciarAtualizacaoAutomatica();
+
+if(apiUrl){
+
+    buscarResultadosTempoReal();
+
+}
+
+</script></body>
+</html>
